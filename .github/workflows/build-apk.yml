@@ -20,11 +20,17 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+- name: Extract project
         run: |
           unzip -oq HillTigerRacing-2.0-Android.zip -d project
-          cd project
-          gradle :app:assembleDebug
+          echo "Archive extracted"
+          find project -name settings.gradle.kts
+
+      - name: Build APK
+        run: |
+          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
+          echo "Project directory: $PROJECT_DIR"
+          gradle -p "$PROJECT_DIR" :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
